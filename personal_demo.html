@@ -2088,9 +2088,361 @@
     .nav-links { gap: 18px !important; font-size: 12px !important; }
     .concept-ribbon, .concept-mockup { display: none !important; }
   }
+
+  /* ============================================================
+     INTERACTIVITY AFFORDANCES (added for demo polish)
+     ============================================================ */
+
+  /* All onclick-bearing elements get cursor + transition */
+  [onclick] {
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease,
+                border-color 0.22s ease, background-color 0.22s ease;
+  }
+
+  /* Card-type clickable containers get a subtle lift on hover */
+  [onclick].stat:hover,
+  [onclick].pillar-card:hover,
+  [onclick].vault-folder:hover,
+  [onclick].igc-podcast:hover,
+  [onclick].incident-card:hover,
+  [onclick].tower-card:hover,
+  [onclick].bench-card:hover,
+  [onclick].team-member:hover,
+  [onclick].match-row:hover,
+  [onclick].vault-item:hover,
+  [onclick].cov-row:hover,
+  [onclick].member:hover,
+  .stat[onclick]:hover,
+  .pillar-card[onclick]:hover,
+  .igc-podcast:hover,
+  .match-row:hover,
+  .vault-item:hover,
+  .vault-folder:hover,
+  .cov-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(5,28,44,0.07);
+  }
+
+  /* Stat tiles on scorecard, pillar cards, and similar — cursor + hover */
+  .stat, .pillar-card, .match-row, .vault-item, .vault-folder,
+  .cov-row, .igc-podcast, .incident-card, .tower-card, .bench-card,
+  .team-member {
+    transition: transform 0.22s ease, box-shadow 0.22s ease,
+                border-color 0.22s ease, background-color 0.22s ease;
+  }
+
+  /* Make the podcast tile feel interactive */
+  .igc-podcast { cursor: pointer; }
+  .igc-podcast:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(5,28,44,0.18);
+  }
+
+  /* Match rows — subtle brightening on hover */
+  .match-row { cursor: pointer; border-radius: 2px; padding: 12px 14px; margin: 0 -14px; }
+  .match-row:hover { background: rgba(168,138,79,0.06); transform: none; box-shadow: none; }
+
+  /* Vault items — same treatment as match rows */
+  .vault-item { cursor: pointer; border-radius: 2px; }
+  .vault-item:hover { background: rgba(168,138,79,0.05); transform: none; box-shadow: none; }
+
+  /* Coverage rows — subtle hover */
+  .cov-row { cursor: pointer; border-radius: 2px; padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+  .cov-row:hover { background: rgba(168,138,79,0.05); transform: none; box-shadow: none; }
+
+  /* Vault folders — tile treatment */
+  .vault-folder { cursor: pointer; }
+  .vault-folder:hover { transform: translateY(-2px); box-shadow: 0 2px 10px rgba(5,28,44,0.07); }
+
+  /* ============================================================
+     BRIEFING BOOK SPOTLIGHT (Option E) — make the entry irresistible
+     ============================================================ */
+  .review-strip, .briefing-strip {
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .review-strip:hover, .briefing-strip:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(5,28,44,0.28), 0 0 0 1px rgba(168,138,79,0.22);
+  }
+
+  /* Book — add a page-curl in bottom-right */
+  .review-book, .briefing-book {
+    overflow: visible !important;
+  }
+  .review-book .page-curl,
+  .briefing-book .page-curl {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 42px;
+    height: 42px;
+    pointer-events: none;
+    opacity: 0.85;
+    animation: curlBreath 3.6s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes curlBreath {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50%      { opacity: 0.95; transform: scale(1.06); }
+  }
+
+  /* Hover reveal "Open →" hint on the book itself */
+  .review-book::before,
+  .briefing-book::before {
+    content: 'Open →';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(168,138,79,0.95);
+    color: #0a1f2e;
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 3;
+    white-space: nowrap;
+  }
+  .review-strip:hover .review-book::before,
+  .briefing-strip:hover .briefing-book::before {
+    opacity: 1;
+  }
+
+  /* ============================================================
+     WELCOME MODAL (Option C)
+     ============================================================ */
+  .welcome-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 28, 44, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .welcome-backdrop.show {
+    display: flex;
+    opacity: 1;
+  }
+  .welcome-panel {
+    background: #FCFAF5;
+    border: 1px solid #D8D3C7;
+    max-width: 560px;
+    width: 100%;
+    padding: 44px 48px;
+    border-radius: 3px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    transform: translateY(14px);
+    transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+  }
+  .welcome-backdrop.show .welcome-panel { transform: translateY(0); }
+  .welcome-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #C5836F;
+    margin-bottom: 14px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+  }
+  .welcome-panel h2 {
+    font-family: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    color: #051C2C;
+    margin: 0 0 22px;
+    letter-spacing: -0.02em;
+  }
+  .welcome-panel h2 em { font-style: italic; color: #9E2A2F; }
+  .welcome-panel p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4A5560;
+    margin: 0 0 14px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .welcome-panel p em { font-style: italic; color: #051C2C; }
+  .welcome-panel .welcome-meta {
+    font-size: 12px;
+    color: #8A8F97;
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  .welcome-btn {
+    margin-top: 26px;
+    background: #051C2C;
+    color: #F5F2EB;
+    border: none;
+    padding: 14px 28px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .welcome-btn:hover { background: #0a2f4a; }
+  .welcome-dismiss {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: #8A8F97;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    transition: color 0.15s ease;
+  }
+  .welcome-dismiss:hover { color: #051C2C; }
+
+  @media (max-width: 500px) {
+    .welcome-panel { padding: 32px 26px; }
+    .welcome-panel h2 { font-size: 24px; }
+    .welcome-panel p { font-size: 13px; }
+  }
+
+
+  /* ============================================================
+     MOTION ENHANCEMENTS (added for demo liveliness)
+     ============================================================ */
+
+  /* --- 1. Scroll-triggered panel reveals ---
+     Override the old always-on page-load animation. Panels start hidden
+     and transition in only when IntersectionObserver adds .in-view.
+     Respects prefers-reduced-motion: no transform, no delay. */
+  .screen.is-active .reveal {
+    animation: none !important;  /* neutralize old keyframe */
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  .screen.is-active .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.is-active .reveal,
+    .screen.is-active .reveal.in-view {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* --- 3. Coverage bar growth --- */
+  .cov-fill {
+    transition: width 1.3s cubic-bezier(0.22, 0.75, 0.25, 1);
+    transition-delay: 0.1s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cov-fill { transition: none !important; }
+  }
+
+  /* --- 4. Smooth screen transitions --- */
+  .screen {
+    transition: opacity 0.22s ease;
+  }
+  .screen.is-active {
+    opacity: 1;
+  }
+  .screen.transitioning-out {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .screen.transitioning-out { transition: none !important; }
+  }
+
+  /* --- 5. Live pulse dot --- */
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #C9B07A;
+    margin-right: 7px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    animation: livePulse 2.2s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(201, 176, 122, 0.55);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(201, 176, 122, 0);
+      transform: scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot { animation: none !important; }
+  }
+
+  /* --- 6. Nav underline slide --- */
+  .nav-links a {
+    position: relative;
+    border-bottom-color: transparent !important;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--brass);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-links a::after { transition: none !important; }
+  }
+
 </style>
 </head>
 <body>
+
+<!-- === Welcome Modal (first-visit intro) === -->
+<div class="welcome-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-panel">
+    <button class="welcome-dismiss" onclick="dismissWelcome()" aria-label="Close">&times;</button>
+    <div class="welcome-eyebrow">Interactive Prototype</div>
+    <h2 id="welcomeTitle">Welcome to <em>Oswald 360</em>.</h2>
+    <p>This is a working prototype of the Oswald household client experience. Explore the home dashboard, open the briefing book from the spotlight tile, try the Annual Scorecard sliders, and see how we introduce clients to one another through <em>In Good Company</em>.</p>
+    <p class="welcome-meta">Click anywhere interactive to explore. Nothing you do affects real data.</p>
+    <button class="welcome-btn" onclick="dismissWelcome()">Start exploring</button>
+  </div>
+</div>
+
 <div class="ribbon">Concept Mockup</div>
 
 <div class="container">
@@ -2295,6 +2647,11 @@
           <a class="review-cta">Open the digital edition →</a>
         </div>
         <div class="review-book">
+          <svg class="page-curl" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M42 42 L42 10 Q42 0 32 0 L42 42 Z" fill="rgba(168,138,79,0.55)"/>
+  <path d="M42 42 L42 10 Q42 0 32 0 Q38 8 38 20 Q38 32 42 42 Z" fill="rgba(245,239,228,0.18)"/>
+  <path d="M32 0 Q38 8 38 20 Q38 32 42 42" stroke="rgba(168,138,79,0.75)" stroke-width="0.8" fill="none"/>
+</svg>
           <div><div class="top">An annual recap<br>prepared for</div><div class="mid" style="margin-top:14px">The Ellsworth Household</div></div>
           <div><div class="bot">Oswald 360</div><div class="vol">2026</div></div>
         </div>
@@ -2921,7 +3278,7 @@
 
     <div class="igc-hero">
       <div class="eyebrow">In Good Company</div>
-      <h1>The right person. The right introduction. <em>From a network you can trust.</em></h1>
+      <h1>The right person.<br>The right introduction.<br><em>From a network you can trust.</em></h1>
       <p class="sub">Insurance is what we do. The rest of it — the introductions, the trusted vendors, the people who can actually help — is the part nobody talks about. We do. When you need someone, we know someone.</p>
     </div>
 
@@ -3639,6 +3996,261 @@
       }
     });
   });
+</script>
+
+
+<script>
+  // Welcome modal — first-visit only, localStorage-gated
+  function dismissWelcome() {
+    var m = document.getElementById('welcomeModal');
+    if (m) {
+      m.classList.remove('show');
+      try { localStorage.setItem('oswald360_welcomed', '1'); } catch(e) {}
+    }
+  }
+  (function() {
+    function showWelcomeIfFirstVisit() {
+      var seen = false;
+      try { seen = !!localStorage.getItem('oswald360_welcomed'); } catch(e) {}
+      if (!seen) {
+        var m = document.getElementById('welcomeModal');
+        if (m) {
+          setTimeout(function() { m.classList.add('show'); }, 450);
+        }
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', showWelcomeIfFirstVisit);
+    } else {
+      showWelcomeIfFirstVisit();
+    }
+    // Esc dismisses
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var m = document.getElementById('welcomeModal');
+        if (m && m.classList.contains('show')) dismissWelcome();
+      }
+    });
+    // Click backdrop (but not panel itself) dismisses
+    document.addEventListener('click', function(e) {
+      var m = document.getElementById('welcomeModal');
+      if (m && e.target === m) dismissWelcome();
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    'use strict';
+
+    var reducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // =========================================================
+    // 1. SCROLL-TRIGGERED REVEALS + 2. COUNT-UP + 3. COV BARS
+    // One IntersectionObserver handles all three.
+    // =========================================================
+    function parseStatValue(str) {
+      // Trim whitespace, then try to parse "$48.2M", "$284,510", "94", etc.
+      var s = String(str).trim();
+      var m = s.match(/^([^0-9\-]*)(-?[\d,]+(?:\.\d+)?)(.*)$/);
+      if (!m) return null;
+      var prefix = m[1];
+      var numRaw = m[2];
+      var suffix = m[3];
+      var numStr = numRaw.replace(/,/g, '');
+      var num = parseFloat(numStr);
+      if (!isFinite(num)) return null;
+      var hasCommas = numRaw.indexOf(',') !== -1;
+      var decPart = numStr.split('.')[1] || '';
+      return {
+        prefix: prefix,
+        num: num,
+        suffix: suffix,
+        hasCommas: hasCommas,
+        decimals: decPart.length
+      };
+    }
+
+    function formatCount(parsed, value) {
+      var decimals = parsed.decimals;
+      var numStr = decimals > 0
+        ? value.toFixed(decimals)
+        : String(Math.round(value));
+      if (parsed.hasCommas) {
+        var parts = numStr.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        numStr = parts.join('.');
+      }
+      return parsed.prefix + numStr + parsed.suffix;
+    }
+
+    // Prep stat values: store original, display "0"-formatted placeholder.
+    // Only modifies the FIRST text node of each .stat-value so nested
+    // spans (like "/100") remain intact.
+    var statPreps = []; // [{node, parsed, origText}]
+    document.querySelectorAll('.stat-value, .num-value, .pillar-score .num').forEach(function(el) {
+      // Find the first text node child
+      var textNode = null;
+      for (var i = 0; i < el.childNodes.length; i++) {
+        var c = el.childNodes[i];
+        if (c.nodeType === 3 && c.nodeValue.trim().length > 0) {
+          textNode = c;
+          break;
+        }
+      }
+      if (!textNode) return;
+      var parsed = parseStatValue(textNode.nodeValue);
+      if (!parsed || parsed.num === 0) return;
+      // Skip very small plain integers (count from 0 to 3 looks silly)
+      if (parsed.num < 2 && parsed.decimals === 0 && !parsed.prefix && !parsed.suffix) return;
+      var orig = textNode.nodeValue;
+      statPreps.push({
+        container: el,
+        textNode: textNode,
+        parsed: parsed,
+        origText: orig
+      });
+      // Set to 0-formatted so first paint doesn't show final value
+      if (!reducedMotion) {
+        textNode.nodeValue = formatCount(parsed, 0);
+      }
+    });
+
+    function animateCount(prep) {
+      if (reducedMotion) {
+        prep.textNode.nodeValue = prep.origText;
+        return;
+      }
+      var start = null;
+      var duration = 1100;
+      var target = prep.parsed.num;
+      function tick(ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / duration);
+        // easeOutCubic
+        var e = 1 - Math.pow(1 - t, 3);
+        prep.textNode.nodeValue = formatCount(prep.parsed, target * e);
+        if (t < 1) requestAnimationFrame(tick);
+        else prep.textNode.nodeValue = prep.origText; // snap to exact
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Prep coverage bars: store target width, set to 0
+    document.querySelectorAll('.cov-fill').forEach(function(bar) {
+      var w = bar.style.width;
+      if (w) {
+        bar.dataset.targetWidth = w;
+        if (!reducedMotion) bar.style.width = '0%';
+      }
+    });
+
+    function growBar(bar) {
+      if (bar.dataset.targetWidth) {
+        bar.style.width = bar.dataset.targetWidth;
+      }
+    }
+
+    // One observer handles reveals + triggers count-ups and bar growth
+    var observer;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          el.classList.add('in-view');
+
+          // Trigger any count-ups inside
+          statPreps.forEach(function(prep) {
+            if (prep.triggered) return;
+            if (el.contains(prep.container) || el === prep.container) {
+              prep.triggered = true;
+              animateCount(prep);
+            }
+          });
+
+          // Grow any cov bars inside
+          el.querySelectorAll('.cov-fill[data-target-width]').forEach(growBar);
+          if (el.classList && el.classList.contains('cov-fill')) growBar(el);
+
+          observer.unobserve(el);
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+      // Also observe stat containers that aren't wrapped in .reveal
+      document.querySelectorAll('.hero-stats, .asset-stats, .stat-grid, .pillars-strip, .pillar-card').forEach(function(el) {
+        observer.observe(el);
+      });
+      // And observe each prepped stat's container directly, so no stat is ever stranded
+      statPreps.forEach(function(prep) {
+        observer.observe(prep.container);
+      });
+    } else {
+      // Fallback: just show everything and run counts/bars immediately
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        el.classList.add('in-view');
+      });
+      statPreps.forEach(function(prep) {
+        prep.textNode.nodeValue = prep.origText;
+      });
+      document.querySelectorAll('.cov-fill[data-target-width]').forEach(growBar);
+    }
+
+    // =========================================================
+    // 4. SMOOTH SCREEN TRANSITIONS
+    // Wrap switchScreen with a fade-out -> fade-in sequence.
+    // =========================================================
+    if (typeof window.switchScreen === 'function' && !reducedMotion) {
+      var originalSwitchScreen = window.switchScreen;
+      window.switchScreen = function(name) {
+        var current = document.querySelector('.screen.is-active');
+        if (!current) {
+          originalSwitchScreen(name);
+          return;
+        }
+        current.classList.add('transitioning-out');
+        setTimeout(function() {
+          current.classList.remove('transitioning-out');
+          originalSwitchScreen(name);
+          // Re-observe newly visible reveals in the new screen
+          var next = document.querySelector('.screen.is-active');
+          if (next && observer) {
+            next.querySelectorAll('.reveal').forEach(function(el) {
+              // Reset already-revealed items so they animate again on new screen
+              if (!el.classList.contains('in-view')) {
+                observer.observe(el);
+              }
+            });
+          }
+        }, 160);
+      };
+    }
+
+    // =========================================================
+    // 5. LIVE PULSE DOT
+    // Prepend a pulsing brass dot to any "Live ·" eyebrow.
+    // =========================================================
+    document.querySelectorAll('.eyebrow').forEach(function(el) {
+      var txt = (el.textContent || '').trim();
+      if (txt.indexOf('Live ·') === 0 || txt.indexOf('Live·') === 0) {
+        // Avoid double-insertion
+        if (el.querySelector('.live-dot')) return;
+        var dot = document.createElement('span');
+        dot.className = 'live-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        el.insertBefore(dot, el.firstChild);
+      }
+    });
+
+  })();
 </script>
 
 </body>
